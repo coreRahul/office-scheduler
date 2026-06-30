@@ -6,18 +6,33 @@ import api from './utils/api';
 import { TIME_OPTIONS, to12, todayStr, fmtDate, dur } from './utils/time';
 import clsx from 'clsx';
 
-/* ── Rank options ─────────────────────────────────────────────────────────── */
+/* ── Indian Army JCO & OR Ranks ───────────────────────────────────────────── */
 const RANKS = [
-  'Constable','Head Constable','ASI','SI','Inspector','DSP','SP',
-  'Private','Lance Corporal','Corporal','Sergeant','Staff Sergeant',
-  'Warrant Officer','Staff','Supervisor','Manager','Officer','Other'
+  // Junior Commissioned Officers (JCO)
+  'Subedar Major',
+  'Subedar',
+  'Naib Subedar',
+  // Other Ranks (OR)
+  'Havildar Major',
+  'Havildar',
+  'Naik',
+  'Lance Naik',
+  'Sepoy',
+  'Rifleman',
+  'Trooper',
+  'Gunner',
+  'Sapper',
+  'Signalman',
+  'Craftsman',
+  'Driver',
+  'Sowar',
 ];
 
 /* ══════════════════════════════════════════════════════════════════════════
    BOOKING FORM
 ══════════════════════════════════════════════════════════════════════════ */
 function BookingForm({ onBooked }) {
-  const INIT = { sno:'', name:'', rank:'Constable', date: todayStr(), startTime:'08:00', endTime:'16:00', task:'' };
+  const INIT = { sno:'', name:'', rank:'Sepoy', date: todayStr(), startTime:'08:00', endTime:'16:00', task:'' };
   const [form,   setForm]   = useState(INIT);
   const [status, setStatus] = useState(null);   // null | 'checking' | 'ok' | 'conflict'
   const [clash,  setClash]  = useState(null);
